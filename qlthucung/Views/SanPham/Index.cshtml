@@ -1,0 +1,614 @@
+﻿@model IEnumerable<qlthucung.Models.SanPham>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="post-slider" style="margin-top: 30px;">
+    <i class="fa fa-chevron-left prev" aria-hidden="true"></i>
+    <i class="fa fa-chevron-right next" aria-hidden="true"></i>
+
+    <div class="post-wrapper">
+        <div class="post">
+            <img src="~/Content/images/Bo0606__840x320.jpg" alt="">
+        </div>
+        <div class="post">
+            <img src="~/Content/images/slideshow_1.webp" alt="">
+        </div>
+        <div class="post">
+            <img src="~/Content/images/DiamondSaiGonBook_0624_Slide_840x320__1.jpg" alt="">
+        </div>
+    </div>
+
+</div>
+
+<!-- Sản phẩm nổi bật -->
+<div class="body">
+
+    <div class="body__mainTitle">
+        <h2>Sản phẩm nổi bật</h2>
+    </div>
+    
+
+    <div class="post-slider2">
+        <i class="fa fa-chevron-left prev2" aria-hidden="true"></i>
+        <i class="fa fa-chevron-right next2" aria-hidden="true"></i>
+
+        <div class="row">
+            <div class="post-wrapper2">
+                @foreach (var item in ViewBag.getSPNoiBat)
+                {
+                    <div class="col-lg-2_5 col-md-4 col-6 post2">
+                        <a asp-controller="SanPham" asp-action="Details" asp-route-id="@item.Masp">
+                            <div class="product">
+                                <div class="product__img">
+                                    <img src="@item.Hinh" alt="">
+                                </div>
+                                @if (item.Giamgia == 0 || item.Giamgia == null)
+                                {
+                                    <div class="product__sale">
+                                        <h4>Mới</h4>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="product__sale">
+                                        <h4>@item.Giamgia %</h4>
+                                    </div>
+                                }
+                                <div class="product__content">
+                                    <div class="product__title">
+                                        @item.Tensp
+                                    </div>
+
+                                    @if (!(item.Giamgia == 0 || item.Giamgia == null))
+                                    {
+                                        <div class="product__pride-oldPride">
+                                            <span class="Price">
+                                                <bdi>
+                                                    @string.Format("{0:N0}", item.Giaban)
+                                                    <span class="currencySymbol">₫</span>
+                                                </bdi>
+                                            </span>
+                                        </div>
+                                    }
+
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="product__pride-newPride">
+                                    <span class="Price">
+                                        <bdi>
+                                            @string.Format("{0:N0}", item.Giakhuyenmai)
+                                            <span class="currencySymbol">₫</span>
+                                        </bdi>
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="banner">
+    
+
+    <div class="banner-top banner-top-2 row">
+        <div class="col-md-3 col-sm-6 mb-5">
+            <a href="@Url.Action("Index", "Dichvu")" class="banner-top-2-child" style="background-color: #5BAB7B;">
+                <div class="text-white">Ưu đãi vận chuyển</div>
+            </a>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-5">
+            <a href="@Url.Action("Index", "Dichvu")" class="banner-top-2-child" style="background-color: #5C9CCA;">
+                <div class="text-white" style="margin: 0 auto;">Thể loại sách phong phú</div>
+            </a>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-5">
+            <a href="@Url.Action("Index", "Dichvu")" class="banner-top-2-child" style="background-color: #C67B36;">
+                <div class="text-white" style="margin: 0 auto;">Khuyến mãi hấp dẫn</div>
+            </a>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-5">
+            <a href="@Url.Action("Index", "Dichvu")" class="banner-top-2-child" style="background-color: #AB5D58;">
+                <div class="text-white">Hotline:
+                    0962795155
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- Tất cả sản phẩm -->
+<div class="body">
+    <div class="body__mainTitle" style="display: flex; justify-content: space-between;">
+        <h2>TẤT CẢ SẢN PHẨM</h2>
+    </div>
+
+    <div>
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-2_5 col-md-4 col-6 post2">
+                    <a asp-controller="SanPham" asp-action="Details" asp-route-id="@item.Masp">
+                        <div class="product">
+                            <div class="product__img">
+                                <img src="@item.Hinh" alt="">
+                            </div>
+                            @if (item.Giamgia == 0 || item.Giamgia == null)
+                            {
+                                <div class="product__sale">
+                                    <h4>Mới</h4>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="product__sale">
+                                    <h4>@item.Giamgia %</h4>
+                                </div>
+                            }
+                            <div class="product__content">
+                                <div class="product__title">
+                                    @item.Tensp
+                                </div>
+
+                                @if (!(item.Giamgia == 0 || item.Giamgia == null))
+                                {
+                                    <div class="product__pride-oldPride">
+                                        <span class="Price">
+                                            <bdi>
+                                                @string.Format("{0:N0}", item.Giaban)
+                                                <span class="currencySymbol">₫</span>
+                                            </bdi>
+                                        </span>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="product__pride-newPride">
+                                <span class="Price">
+                                    <bdi>
+                                        @string.Format("{0:N0}", item.Giakhuyenmai)
+                                        <span class="currencySymbol">₫</span>
+                                    </bdi>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            }
+
+        </div>
+
+        <center style="margin-top: 30px;">
+            <a asp-controller="SanPham" asp-action="TatCaSanPham" class="btn text-white" style="background: crimson;">Xem thêm</a>
+        </center>
+
+    </div>
+
+</div>
+<!-- End Tất cả sản phẩm -->
+
+<!-- Sản phẩm của hãng -->
+<div class="body">
+
+    <div class="body__mainTitle d-flex align-items-center">
+        <h2>Thương hiệu nổ bật</h2>
+
+        <div class="d-flex justify-content-center align-items-center ml-5" style="font-size: 26px;">
+            <div id="fordog" class="text-secondary activeColor mr-3">Kim Đồng</div>
+            <div id="fordog2" class="text-secondary mr-3">IPM</div>
+            <div id="fordog3" class="text-secondary">Nhà xuất bản Trẻ</div>
+        </div>
+    </div>
+
+    <div class="dogfood active">
+        <div class="row">
+            @foreach (var item in ViewBag.getSPChoCho3)
+            {
+                <div class="col-lg-2_5 col-md-4 col-6 post2">
+                    <a asp-controller="SanPham" asp-action="Details" asp-route-id="@item.Masp">
+                        <div class="product">
+                            <div class="product__img">
+                                <img src="@item.Hinh" alt="">
+                            </div>
+                            @if (item.Giamgia == 0 || item.Giamgia == null)
+                            {
+                                <div class="product__sale">
+                                    <h4>Mới</h4>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="product__sale">
+                                    <h4>@item.Giamgia %</h4>
+                                </div>
+                            }
+                            <div class="product__content">
+                                <div class="product__title">
+                                    @item.Tensp
+                                </div>
+
+                                @if (!(item.Giamgia == 0 || item.Giamgia == null))
+                                {
+                                    <div class="product__pride-oldPride">
+                                        <span class="Price">
+                                            <bdi>
+                                                @string.Format("{0:N0}", item.Giaban)
+                                                <span class="currencySymbol">₫</span>
+                                            </bdi>
+                                        </span>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="product__pride-newPride">
+                                <span class="Price">
+                                    <bdi>
+                                        @string.Format("{0:N0}", item.Giakhuyenmai)
+                                        <span class="currencySymbol">₫</span>
+                                    </bdi>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            }
+
+        </div>
+    </div>
+
+    <div class="dogstyle">
+        <div class="row">
+            @foreach (var item in ViewBag.getSPChoCho4)
+            {
+                <div class="col-lg-2_5 col-md-4 col-6 post2">
+                    <a asp-controller="SanPham" asp-action="Details" asp-route-id="@item.Masp">
+                        <div class="product">
+                            <div class="product__img">
+                                <img src="@item.Hinh" alt="">
+                            </div>
+                            @if (item.Giamgia == 0 || item.Giamgia == null)
+                            {
+                                <div class="product__sale">
+                                    <h4>Mới</h4>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="product__sale">
+                                    <h4>@item.Giamgia %</h4>
+                                </div>
+                            }
+                            <div class="product__content">
+                                <div class="product__title">
+                                    @item.Tensp
+                                </div>
+
+                                @if (!(item.Giamgia == 0 || item.Giamgia == null))
+                                {
+                                    <div class="product__pride-oldPride">
+                                        <span class="Price">
+                                            <bdi>
+                                                @string.Format("{0:N0}", item.Giaban)
+                                                <span class="currencySymbol">₫</span>
+                                            </bdi>
+                                        </span>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="product__pride-newPride">
+                                <span class="Price">
+                                    <bdi>
+                                        @string.Format("{0:N0}", item.Giakhuyenmai)
+                                        <span class="currencySymbol">₫</span>
+                                    </bdi>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            }
+
+        </div>
+    </div>
+
+    <div class="dogequi">
+        <div class="row">
+            @foreach (var item in ViewBag.getSPChoCho5)
+            {
+                <div class="col-lg-2_5 col-md-4 col-6 post2">
+                    <a asp-controller="SanPham" asp-action="Details" asp-route-id="@item.Masp">
+                        <div class="product">
+                            <div class="product__img">
+                                <img src="@item.Hinh" alt="">
+                            </div>
+                            @if (item.Giamgia == 0 || item.Giamgia == null)
+                            {
+                                <div class="product__sale">
+                                    <h4>Mới</h4>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="product__sale">
+                                    <h4>@item.Giamgia %</h4>
+                                </div>
+                            }
+                            <div class="product__content">
+                                <div class="product__title">
+                                    @item.Tensp
+                                </div>
+
+                                @if (!(item.Giamgia == 0 || item.Giamgia == null))
+                                {
+                                    <div class="product__pride-oldPride">
+                                        <span class="Price">
+                                            <bdi>
+                                                @string.Format("{0:N0}", item.Giaban)
+                                                <span class="currencySymbol">₫</span>
+                                            </bdi>
+                                        </span>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="product__pride-newPride">
+                                <span class="Price">
+                                    <bdi>
+                                        @string.Format("{0:N0}", item.Giakhuyenmai)
+                                        <span class="currencySymbol">₫</span>
+                                    </bdi>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            }
+
+        </div>
+    </div>
+</div>
+
+<div class="banner">
+    <div class="banner-top">
+        <img src="~/Content/images/BG-2.jpg" />
+    </div>
+</div>
+
+<!-- Manga mới -->
+<div class="body">
+
+    <div class="body__mainTitle d-flex align-items-center">
+        <h2>Manga nổi bật</h2>
+            <div class="d-flex justify-content-center align-items-center ml-5" style="font-size: 26px;">
+                <div id="forcat" class="text-secondary activeColor mr-3">Manga mới</div>
+                <div id="forcat2" class="text-secondary mr-3">Light novel mới</div>
+                <div id="forcat3" class="text-secondary">Đam mỹ mới</div>
+            </div>
+    </div>
+
+    <div class="catfood active">
+        <div class="row">
+            @foreach (var item in ViewBag.getSPChoMeo6)
+            {
+                <div class="col-lg-2_5 col-md-4 col-6 post2">
+                    <a asp-controller="SanPham" asp-action="Details" asp-route-id="@item.Masp">
+                        <div class="product">
+                            <div class="product__img">
+                                <img src="@item.Hinh" alt="">
+                            </div>
+                            @if (item.Giamgia == 0 || item.Giamgia == null)
+                            {
+                                <div class="product__sale">
+                                    <h4>Mới</h4>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="product__sale">
+                                    <h4>@item.Giamgia %</h4>
+                                </div>
+                            }
+                            <div class="product__content">
+                                <div class="product__title">
+                                    @item.Tensp
+                                </div>
+
+                                @if (!(item.Giamgia == 0 || item.Giamgia == null))
+                                {
+                                    <div class="product__pride-oldPride">
+                                        <span class="Price">
+                                            <bdi>
+                                                @string.Format("{0:N0}", item.Giaban)
+                                                <span class="currencySymbol">₫</span>
+                                            </bdi>
+                                        </span>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="product__pride-newPride">
+                                <span class="Price">
+                                    <bdi>
+                                        @string.Format("{0:N0}", item.Giakhuyenmai)
+                                        <span class="currencySymbol">₫</span>
+                                    </bdi>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="catstyle">
+        <div class="row">
+            @foreach (var item in ViewBag.getSPChoMeo7)
+            {
+                <div class="col-lg-2_5 col-md-4 col-6 post2">
+                    <a asp-controller="SanPham" asp-action="Details" asp-route-id="@item.Masp">
+                        <div class="product">
+                            <div class="product__img">
+                                <img src="@item.Hinh" alt="">
+                            </div>
+                            @if (item.Giamgia == 0 || item.Giamgia == null)
+                            {
+                                <div class="product__sale">
+                                    <h4>Mới</h4>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="product__sale">
+                                    <h4>@item.Giamgia %</h4>
+                                </div>
+                            }
+                            <div class="product__content">
+                                <div class="product__title">
+                                    @item.Tensp
+                                </div>
+
+                                @if (!(item.Giamgia == 0 || item.Giamgia == null))
+                                {
+                                    <div class="product__pride-oldPride">
+                                        <span class="Price">
+                                            <bdi>
+                                                @string.Format("{0:N0}", item.Giaban)
+                                                <span class="currencySymbol">₫</span>
+                                            </bdi>
+                                        </span>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="product__pride-newPride">
+                                <span class="Price">
+                                    <bdi>
+                                        @string.Format("{0:N0}", item.Giakhuyenmai)
+                                        <span class="currencySymbol">₫</span>
+                                    </bdi>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="catequi">
+        <div class="row">
+            @foreach (var item in ViewBag.getSPChoMeo8)
+            {
+                <div class="col-lg-2_5 col-md-4 col-6 post2">
+                    <a asp-controller="SanPham" asp-action="Details" asp-route-id="@item.Masp">
+                        <div class="product">
+                            <div class="product__img">
+                                <img src="@item.Hinh" alt="">
+                            </div>
+                            @if (item.Giamgia == 0 || item.Giamgia == null)
+                            {
+                                <div class="product__sale">
+                                    <h4>Mới</h4>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="product__sale">
+                                    <h4>@item.Giamgia %</h4>
+                                </div>
+                            }
+                            <div class="product__content">
+                                <div class="product__title">
+                                    @item.Tensp
+                                </div>
+
+                                @if (!(item.Giamgia == 0 || item.Giamgia == null))
+                                {
+                                    <div class="product__pride-oldPride">
+                                        <span class="Price">
+                                            <bdi>
+                                                @string.Format("{0:N0}", item.Giaban)
+                                                <span class="currencySymbol">₫</span>
+                                            </bdi>
+                                        </span>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="product__pride-newPride">
+                                <span class="Price">
+                                    <bdi>
+                                        @string.Format("{0:N0}", item.Giakhuyenmai)
+                                        <span class="currencySymbol">₫</span>
+                                    </bdi>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+<div class="banner">
+
+    <div class="row banner-top">
+        <img class="col-md-4 col-sm-6" src="~/Content/images/Doitac_0624_Sub_392x156.jpg" />
+        <img class="col-md-4 col-sm-6" src="~/Content/images/Kotienmat_0624_Sub_392x1567.jpg" />
+        <img class="col-md-4 col-sm-6" src="~/Content/images/Steam_T6_Slide_840x320_v2.jpg" />
+    </div>
+</div>
+
+

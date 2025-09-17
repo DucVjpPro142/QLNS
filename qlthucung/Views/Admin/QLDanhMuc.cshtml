@@ -1,0 +1,25 @@
+﻿@model PaginatedList<DanhMuc>
+
+@{
+    ViewData["Title"] = "QLDanhMuc";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="col-lg-12 padding-8">
+    <h1>Create</h1>
+
+    <h4>DanhMuc</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Create" enctype="multipart/form-data" asp-controller="Admin" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+               
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="Index">Back to List</a>
+    </div>
+</div>
